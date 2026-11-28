@@ -50,3 +50,7 @@ This package does not include an open-source licence chosen on the author's beha
 - `certify_pivots.py --all`: 48 threshold signs and four moderate/strong checks with explicit Kummer-series remainder bounds.
 - `clock_mismatch.py`: independent phase diffusion and partial-transpose diagnostics of the fixed BLP pair.
 - `python reproduce.py --full`: all seven figure panels. The repository is citable by its versioned commit URL; a Zenodo DOI can be added after the archive is deposited.
+
+## Uniform publication figures
+
+The shared `figure_style.py` module standardises the seven publication panels to a 3.42 × 3.00 inch vector-PDF canvas, aligned quantitative axes, and bold axis labels, tick labels, mathematical legends and annotations. Run `python reproduce.py` to regenerate the styled figures. The scientific results and numerical datasets remain unchanged from the preceding revision.

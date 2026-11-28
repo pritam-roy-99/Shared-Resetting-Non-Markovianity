@@ -4,6 +4,6 @@ title: "How Many Qubits Reveal Non-Markovianity under Shared Resetting? — nume
 authors:
   - family-names: Roy
     given-names: Pritam
-version: 0.2.0
+version: 0.2.1
 type: software
 repository-code: "https://github.com/pritam-roy-99/Shared-Resetting-Non-Markovianity"
