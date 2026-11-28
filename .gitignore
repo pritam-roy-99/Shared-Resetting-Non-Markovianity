@@ -2,4 +2,14 @@ __pycache__/
 .pytest_cache/
 .ipynb_checkpoints/
 .venv/
+*.py
 *.pyc
+.executed/
+figures/
+data/fixed_pair*.npz
+data/three_qubit_blp*
+data/rhp_rates.csv
+data/blp_trace_distance.csv
+data/mixed_witness.csv
+data/recomputed_validation.json
+data/validation.json

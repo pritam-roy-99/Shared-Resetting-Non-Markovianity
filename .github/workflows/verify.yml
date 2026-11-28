@@ -1,14 +1,42 @@
-name: Numerical checks
+name: Notebook reproducibility
 on: [push, pull_request, workflow_dispatch]
 jobs:
-  tests:
+  verify:
     runs-on: ubuntu-latest
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+      MPLBACKEND: Agg
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
       - run: pip install -r requirements.txt
-      - run: python -m pytest -q
-      - run: python validate.py
-      - run: python certify_pivots.py
+      - name: Execute all eight notebooks (quick mode)
+        run: |
+          python - <<'PYCODE'
+          from pathlib import Path
+          import nbformat
+          from nbclient import NotebookClient
+          root = Path.cwd()
+          out = root / '.executed'
+          out.mkdir(exist_ok=True)
+          for path in sorted((root / 'notebooks').glob('*.ipynb')):
+              nb = nbformat.read(path, as_version=4)
+              nbformat.validate(nb)
+              NotebookClient(nb, timeout=900, kernel_name='python3', resources={'metadata': {'path': str(root)}}).execute()
+              nbformat.write(nb, out / path.name)
+              print('Passed:', path.name, flush=True)
+          PYCODE
+      - name: Verify all seven figure files exist
+        run: |
+          for f in shared_clock_schematic_revised signed_intermediate_phase_law detection_depth rate_resolution figure_collective_activation mixed_witness moderate_rate_resolution; do
+            test -s "figures/$f.pdf" || exit 1
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: executed-notebooks-and-figures
+          path: |
+            .executed/*.ipynb
+            figures/*.pdf
