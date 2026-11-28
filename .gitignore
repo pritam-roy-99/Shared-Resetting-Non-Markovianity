@@ -6,10 +6,8 @@ __pycache__/
 *.pyc
 .executed/
 figures/
-data/fixed_pair*.npz
-data/three_qubit_blp*
-data/rhp_rates.csv
-data/blp_trace_distance.csv
-data/mixed_witness.csv
-data/recomputed_validation.json
-data/validation.json
+data/*
+!data/detection_thresholds.csv
+!data/half_resolution.csv
+!data/moderate_rates.csv
+!data/moderate_summary.json
